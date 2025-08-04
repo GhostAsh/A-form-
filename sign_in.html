@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/html.html to edit this template
+-->
+<html lang="en">
+    <head>
+        <title>Sign in Page</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script type="text/javascript">
+
+            function setP1(p) {
+                document.getElementById(p).style.background = "#FFC13B";
+            }
+
+            function setP2(p) {
+                document.getElementById(p).style.background = "#EA7F44";
+            }
+
+            function setB1(b) {
+                document.getElementById(b).style.background = "#BA494E";
+            }
+
+            function setR1(r) {
+                document.getElementById(r).style.background = "#79264B";
+            }
+
+            function getG1(g) {
+                document.getElementById(g).style.background = "#351035";
+            }
+
+            function getO1(o) {
+                document.getElementById(o).style.background = "#1B2A35";
+            }
+
+            function getY1(y) {
+                document.getElementById(y).style.background = "#004E55";
+            }
+
+            function getO2(o) {
+                document.getElementById(o).style.background = "#006B75";
+            }
+
+            function getI1(i) {
+                document.getElementById(i).style.background = "#008F9C";
+            }
+
+            function getI2(i) {
+                document.getElementById(i).style.background = "#00CBDD";
+            }
+
+            function isValidNumber(phone) {
+                if (phone.length !== 13) {
+                    return false;
+                }
+                return phone[0] === '(' &&
+                        phone[1] >= '0' && phone[1] <= '9' &&
+                        phone[2] >= '0' && phone[2] <= '9' &&
+                        phone[3] >= '0' && phone[3] <= '9' &&
+                        phone[4] === ')' &&
+                        phone[5] >= '0' && phone[5] <= '9' &&
+                        phone[6] >= '0' && phone[6] <= '9' &&
+                        phone[7] >= '0' && phone[7] <= '9' &&
+                        phone[8] === '-' &&
+                        phone[9] >= '0' && phone[9] <= '9' &&
+                        phone[10] >= '0' && phone[10] <= '9' &&
+                        phone[11] >= '0' && phone[11] <= '9' &&
+                        phone[12] >= '0' && phone[12] <= '9';
+            }
+
+            function isValidUsername(user) {
+                if (user.length < 4 || user.length > 20) {
+                    return false;
+                }
+
+                for (var i = 0; i < user.length; i++) {
+                    var char = user[i];
+                    if (!(char >= 'a' && char <= 'z') &&
+                            !(char >= 'A' && char <= 'Z') &&
+                            !(char >= '0' && char <= '9')) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+
+            function isValidPassword(pass) {
+                if (pass.length < 4 || pass.length > 12) {
+                    return false;
+                }
+
+                var sc = false;
+                var upper = false;
+
+                for (var i = 0; i < pass.length; i++) {
+                    var char = pass[i];
+
+                    if (char == '!' || char == '%' || char == '#' || char == '*') {
+                        sc = true;
+                    }
+
+                    if (char >= 'A' && char <= 'Z') {
+                        upper = true;
+                    }
+
+                    if (!(char >= 'a' && char <= 'z') &&
+                            !(char >= 'A' && char <= 'Z') &&
+                            !(char >= '0' && char <= '9') &&
+                            !(char == '!' || char == '%' || char == '#' || char == '*')) {
+                        return false;
+                    }
+                }
+                return sc && upper;
+            }
+
+            function idk() {
+                var fName = document.getElementById('fName').value;
+                document.getElementById('first_name').innerHTML = fName;
+
+                var lName = document.getElementById('lName').value;
+                document.getElementById('last_name').innerHTML = lName;
+
+                var street = document.getElementById('street').value;
+                document.getElementById('street_address').innerHTML = street;
+
+                var city = document.getElementById('city').value;
+                document.getElementById('City').innerHTML = city;
+
+                var state = document.getElementById('state').value;
+                document.getElementById('State').innerHTML = state;
+
+                var zip = document.getElementById('zip').value;
+                document.getElementById('zip_code').innerHTML = zip;
+
+                var email = document.getElementById('email').value;
+                document.getElementById('email_address').innerHTML = email;
+
+                var phone = document.getElementById('phone').value;
+
+                if (!isValidNumber(phone)) {
+                        document.getElementById('error_message').innerHTML = 'Invalid phone number format. Please use (XXX)XXX-XXXX.';
+                } else {
+                        document.getElementById('error_message').innerHTML = '';
+                        document.getElementById('phone_number').innerHTML = phone;
+                }
+
+                var user = document.getElementById('user').value;
+                if (!isValidUsername(user)) {
+                    document.getElementById('error_user').innerHTML = 'Invalid username, username must be 4-20 characters long.';
+                } else {
+                    document.getElementById('error_user').innerHTML = '';
+                    document.getElementById('username').innerHTML = user;
+                }
+
+                var pass = document.getElementById('pass').value;
+                if (!isValidPassword(pass)) {
+                    document.getElementById('error_pass').innerHTML = 'Invalid password. Please include one special character between !#%* and One uppercase character, the password must be 4-12 characters long.';
+                } else {
+                    document.getElementById('error_pass').innerHTML = '';
+                    document.getElementById('password').innerHTML = pass;
+                }
+            }
+        </script>
+
+
+        <style>
+            body {
+                font-family: cursive;
+            }
+
+            main {
+                margin: 20px auto;
+                width: 70%;
+                padding: 10px;
+                background-color: #CAF0F8;
+                border-radius: 10px;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            }
+
+            fieldset {
+                border: 10px solid #00CBDD;
+            }
+
+            .error {
+                color: red;
+            }
+
+            h1 {
+                text-align: center;
+            }
+
+            header {
+                background-color: #00CBDD;
+            }
+
+            footer {
+                text-align: center;
+            }
+
+            input[type="button"]:hover {
+                cursor: pointer;
+                background-color: #00CBDD;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <h1>A Form</h1>
+        </header>
+        <main>
+            <p>Enter your information below.</p>
+            <form>
+                <fieldset>
+                    <label>First Name: </label>
+                    <input type="text" name="fName" id="fName" placeholder="enter your first name" onfocus="setP1(this.id)"><br/>
+
+                    <label>Last Name: </label>
+                    <input type="text" name="lName" id="lName" placeholder="enter your last name" onfocus="setP1(this.id)"><br/>
+
+                    <label>Street Address: </label>
+                    <input type="text" name="street" id="street" placeholder="enter your street address" onfocus="setB1(this.id)"><br/>
+
+                    <label>City: </label>
+                    <input type="text" name="city" id="city" placeholder="enter your city" onfocus="setR1(this.id)"><br/>
+
+                    <label>State: </label>
+                    <input type="text" name="state" id="state" placeholder="enter your state" onfocus="getG1(this.id)"><br/>
+
+                    <label>Zip Code: </label>
+                    <input type="text" name="zip" id="zip" placeholder="enter your zip code" onfocus="getO1(this.id)"><br/>
+
+                    <label>Email Address: </label>
+                    <input type="email" name="email" id="email" placeholder="enter your email address" onfocus="getY1(this.id)"><br/>
+
+                    <label>Phone Number: </label>
+                    <input type="text" name="phone" id="phone" placeholder="(XXX)XXX-XXXX" onfocus="getO2(this.id)"><br/>
+
+                    <label>Username: </label>
+                    <input type="text" name="user" id="user" placeholder="enter your username" onfocus="getI1(this.id)"><br/>
+
+                    <label>Password: </label>
+                    <input type="text" name="pass" id="pass" placeholder="enter your password" onfocus="getI2(this.id)"><br/>
+                    <input type="button" onclick="idk()" value="Add Info">
+                </fieldset>
+                <div>
+                    <p>
+                        First name: <span id="first_name">&nbsp;</span> <br/>
+                        Last name: <span id="last_name">&nbsp;</span> <br/>
+                        Street Address: <span id="street_address">&nbsp;</span> <br/>
+                        City: <span id="City">&nbsp;</span> <br/>
+                        State: <span id="State">&nbsp;</span> <br/>
+                        Zip Code: <span id="zip_code">&nbsp;</span><br/>
+                        Email Address: <span id="email_address">&nbsp;</span><br/>
+                        Phone Number: <span id="phone_number">&nbsp;</span>
+                        <span id="error_message" class="error">&nbsp;</span><br/>
+                    </p>
+                    <p>
+                        Username: <span id="username">&nbsp;</span>
+                        <span id="error_user" class="error">&nbsp;</span><br/>
+                        Password: <span id = "password">&nbsp;</span>
+                        <span id="error_pass" class="error">&nbsp;</span>
+                    </p>
+                </div>
+            </form>
+
+            <footer>
+                <br>
+                Copyright &copy; 2025 Ashley T. Fitch <br>
+            </footer>
+        </main>
+    </body>
+</html>
